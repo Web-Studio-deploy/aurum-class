@@ -74,16 +74,16 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--oro); width: 1
 .marca { display: flex; align-items: center; gap: 8px; font-size: .88rem; cursor: pointer; }
 .alerta { background: rgba(255,197,0,.13); border: 1px solid rgba(255,197,0,.45); border-radius: 14px; padding: 10px 14px; font-size: .85rem; margin-bottom: 14px; text-align: left; }
 
-/* ---------- acceso: banner + tarjeta de vidrio ---------- */
-.acceso { position: relative; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; isolation: isolate; padding-bottom: 32px; }
+/* ---------- acceso: pantalla de app con tarjeta de vidrio ---------- */
+.acceso { position: relative; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; isolation: isolate;
+  padding: calc(24px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom)); }
 .acceso::before { content: ""; position: fixed; z-index: -1; inset: 0;
   background: radial-gradient(70% 40% at 100% 38%, rgba(255,197,0,.14), transparent 70%), radial-gradient(80% 45% at 0 85%, rgba(240,240,240,.08), transparent 70%), var(--fondo); }
 :root[data-tema="claro"] .acceso::before { background: radial-gradient(70% 40% at 100% 38%, rgba(255,197,0,.26), transparent 70%), radial-gradient(80% 45% at 0 80%, #fff, transparent 70%), var(--fondo); }
-.banner-acceso { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 0 0 30px 30px; box-shadow: var(--sombra); }
-.flotante { position: absolute; z-index: 2; top: max(14px, env(safe-area-inset-top)); right: 14px; background: rgba(0,0,0,.55); color: #f0f0f0; border-color: rgba(255,255,255,.25); }
+.flotante { position: absolute; z-index: 2; top: calc(14px + env(safe-area-inset-top)); right: 14px; background: var(--panel); color: var(--texto); border-color: var(--borde); }
 .columna-acceso { position: relative; width: 100%; max-width: 440px; padding: 0 16px; }
 .marca-acceso { text-align: center; margin-bottom: 20px; }
-.insignia { display: grid; place-items: center; width: 92px; height: 92px; margin: -44px auto 12px; border-radius: 24px;
+.insignia { display: grid; place-items: center; width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 24px;
   background: #fff; border: 1.5px solid rgba(255,197,0,.75); box-shadow: 0 14px 30px rgba(0,0,0,.16), 0 0 24px rgba(255,197,0,.3); }
 .insignia .logo { width: 68px; }
 :root[data-tema="oscuro"] .insignia { background: #000; box-shadow: 0 0 26px rgba(255,197,0,.42); }
@@ -103,7 +103,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--oro); width: 1
 :root[data-tema="oscuro"] .vidrio .caja { background: rgba(0,0,0,.28); border-color: rgba(240,240,240,.15); box-shadow: inset 1px 1px 0 rgba(255,255,255,.07); }
 .vidrio .caja:focus-within, :root[data-tema="oscuro"] .vidrio .caja:focus-within { border-color: var(--oro); box-shadow: 0 0 0 3px rgba(255,197,0,.25); }
 .vidrio form[data-form="entrar"] .campo > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.vidrio .entre { flex-wrap: wrap; margin: 2px 2px 20px; }
+.vidrio .entre { flex-wrap: wrap; gap: 6px 8px; margin: 2px 2px 20px; }
+.vidrio .entre .marca, .vidrio .entre .enlace { font-size: .8rem; gap: 6px; }
 .vidrio .boton { min-height: 54px; font-size: 1rem; background: linear-gradient(100deg, #f7be00, #ffc500 55%, #ffe27a);
   box-shadow: 0 12px 28px rgba(255,197,0,.36), inset 0 1.5px 1px rgba(255,255,255,.65), inset -2px -1px 6px rgba(255,255,255,.45); }
 .pie { text-align: center; color: var(--suave); font-size: .88rem; margin-top: 20px; }
@@ -112,19 +113,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--oro); width: 1
 .espera > .ico, .espera .cuerpo > .ico { width: 54px; height: 54px; padding: 13px; border-radius: 50%; background: var(--oro); color: var(--tinta); margin: 0 auto 14px; display: block; }
 .espera p { color: var(--suave); margin: 10px 0 20px; }
 
-@media (min-width: 640px) {
-  .banner-acceso { margin-top: 24px; border-radius: 30px; max-width: min(640px, calc(100% - 32px)); }
-}
-@media (min-width: 940px) {
-  .acceso { grid-template-columns: minmax(0, 820px) minmax(390px, 440px); justify-content: center; align-content: center; align-items: center; gap: 28px; padding: 32px; }
-  .banner-acceso { margin: 0; max-width: 100%; }
-  .acceso.largo .banner-acceso { position: sticky; top: 32px; align-self: start; }
-  .columna-acceso { padding: 0; }
-  .insignia { margin-top: 0; }
-  .flotante { background: var(--panel); color: var(--texto); border-color: var(--borde); }
-}
-@media (min-width: 940px) and (max-height: 820px) {
-  .insignia { display: none; }
+/* Pantallas bajas: el logo se achica para que el ingreso entre sin desplazarse. */
+@media (max-height: 700px) {
+  .acceso:not(.largo) .insignia { width: 68px; height: 68px; border-radius: 20px; margin-bottom: 8px; }
+  .acceso:not(.largo) .insignia .logo { width: 50px; }
+  .acceso:not(.largo) .marca-acceso { margin-bottom: 12px; }
+  .acceso:not(.largo) .nombre-app { font-size: 1.7rem; }
 }
 
 /* ---------- marco de la app ---------- */
@@ -140,6 +134,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--oro); width: 1
 .barra a[aria-current]::after { background: currentColor; }
 
 /* inicio: banner y saludo */
+@media (max-width: 939px) {
+  /* En el celular el inicio entra en una sola pantalla, como una app. */
+  .vista-inicio .banner { max-height: max(150px, calc(100dvh - 510px)); object-fit: cover; object-position: 50% 100%; }
+  .vista-inicio .atajos { margin-bottom: 0; }
+  #vista.vista-inicio { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+}
 .heroe { margin: 0 -18px 20px; }
 .banner { display: block; width: 100%; height: auto; border-radius: 0 0 30px 30px; box-shadow: var(--sombra); }
 .saludo { padding: 18px 18px 0; }
@@ -221,8 +221,6 @@ a.practica:hover { transform: translateY(-3px); }
 .medida b { white-space: nowrap; }
 .pista { display: block; height: 9px; background: var(--panel2); border: 1px solid var(--borde); border-radius: 9px; overflow: hidden; }
 .pista i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, var(--oro-hondo), var(--oro)); transition: width .25s; }
-.promedio-mini { display: flex; align-items: center; justify-content: space-between; padding-right: 22px; }
-.promedio-mini strong { font: 700 2.2rem var(--titulos); color: var(--acento); }
 
 .perfil-foto { text-align: center; margin-bottom: 22px; }
 .foto-marco { position: relative; display: inline-block; margin-bottom: 8px; }
@@ -281,7 +279,7 @@ a.practica:hover { transform: translateY(-3px); }
   .lateral-pie { margin-top: auto; display: flex; justify-content: center; gap: 12px; }
   #vista { width: 100%; max-width: 1120px; padding: 16px 32px 48px; }
   .heroe { margin: 0 0 22px; }
-  .banner { height: clamp(300px, 32vw, 430px); object-fit: cover; object-position: 50% 100%; border-radius: 28px; }
+  .banner { height: clamp(220px, calc(100dvh - 450px), 430px); object-fit: cover; object-position: 50% 100%; border-radius: 28px; }
   .saludo { padding: 22px 4px 0; }
   .resumen-heroe { padding: 0 4px; }
   .heroe .buscador { max-width: 460px; margin: 0; }
