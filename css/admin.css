@@ -10,6 +10,7 @@
 .panel .lateral-pie { display: flex; justify-content: flex-end; gap: 10px; }
 .panel #vista { max-width: 960px; padding-top: 6px; padding-bottom: 48px; }
 
+.banner-panel { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 24px; box-shadow: var(--sombra); }
 .titulo-panel { flex-wrap: wrap; padding: 16px 0; }
 .sub-titulo { margin: 24px 0 12px; }
 .separado { margin: 0 0 14px; }
@@ -67,4 +68,5 @@ tbody tr:last-child > * { border-bottom: 0; }
   .panel .lateral nav b { margin-left: auto; }
   .panel .lateral-pie { margin-top: auto; justify-content: center; }
   .cifras { grid-template-columns: repeat(4, 1fr); }
+  .banner-panel { height: 320px; object-fit: cover; object-position: 50% 100%; margin-top: 10px; }
 }
