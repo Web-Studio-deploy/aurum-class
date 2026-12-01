@@ -19,12 +19,13 @@ const vacio = t => `<p class="vacio">${t}</p>`;
 const boton = (act, texto, clase = 'borde', extra = '') => `<button type="button" class="boton chico ${clase}" data-act="${act}" ${extra}>${texto}</button>`;
 
 function pintarAcceso() {
-  raiz.innerHTML = `<main class="acceso"><div class="orbe" aria-hidden="true"></div>${botonTema('redondo flotante')}
-    <div class="tarjeta-acceso"><header class="marca-acceso">${logo('grande')}</header>
-    <section class="vidrio"><h1>Panel de profesores</h1><p class="sub">Aurum Class</p>
+  raiz.innerHTML = `<main class="acceso">${botonTema('redondo flotante')}
+    <img class="banner-acceso" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy: estudiantes trabajando con sus laptops">
+    <div class="columna-acceso">${marcaAcceso('Panel de profesores')}
+    <section class="vidrio"><h1>Ingresa al panel</h1>
     ${API ? '' : '<p class="alerta">Falta conectar el servidor: pega la dirección de tu Worker en <b>config.js</b>.</p>'}
-    <form data-form="entrar">${entrada({ id: 'a-password', etiqueta: 'Contraseña de profesores', ico: 'candado', tipo: 'password', extra: 'required autocomplete="current-password"' })}
-    <button class="boton ancho">Ingresar</button></form>
+    <form data-form="entrar">${entrada({ id: 'a-password', etiqueta: 'Contraseña de profesores', ico: 'candado', tipo: 'password', extra: 'required autocomplete="current-password" placeholder="Contraseña de profesores"' })}
+    <button class="boton ancho">${icono('candado')}Ingresar</button></form>
     <p class="pie"><a class="enlace" href="./">Ir a la app de estudiantes</a></p></section></div></main>`;
 }
 
@@ -125,9 +126,9 @@ const VISTAS = {
       ['clases', d.resumenes.length, 'resúmenes de clase'],
       ['practicas', d.practicas.filter(p => p.visible).length, 'prácticas visibles'],
     ];
-    return encabezado('Resumen') +
+    return '<img class="banner-panel" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy">' + encabezado('Resumen') +
       `<div class="cifras">${cifras.map(([v, n, t]) => `<button class="ficha" data-act="vista" data-v="${v}"><strong>${n}</strong><span>${t}</span></button>`).join('')}</div>` +
-      (d.fotos ? '' : '<p class="alerta">Las fotos de perfil están desactivadas: faltan GITHUB_TOKEN y GITHUB_REPO en Cloudflare.</p>') +
+      (d.fotos ? '' : '<p class="alerta">Las fotos de perfil están desactivadas: falta GITHUB_TOKEN en Cloudflare.</p>') +
       `<h2 class="sub-titulo">Cuentas por aprobar (${pend.length})</h2>` +
       (pend.length ? `<ul class="lista-admin">${pend.map(filaEstudiante).join('')}</ul>` : vacio('No hay solicitudes pendientes.'));
   },

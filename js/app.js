@@ -4,6 +4,7 @@ const S = {
   token: guardado.leer('ac_token') || guardado.leer('ac_token', true),
   datos: null, cargado: 0, busqueda: '', prueba: null, ruta: '',
   auth: 'entrar', pregunta: null, recup: null, sinCodigo: true, instalar: null,
+  frase: Math.floor(Math.random() * 1000),
 };
 const PREGUNTAS = [
   '¿Cómo se llama tu mamá?',
@@ -21,19 +22,19 @@ const logo = (clase = '') => `<span class="logo ${clase}" role="img" aria-label=
 function pintarAcceso() {
   const v = S.auth;
   const titulos = {
-    entrar: ['Bienvenido de nuevo', 'Ingresa tus datos para entrar a tu aula'],
+    entrar: ['Ingresa a tu cuenta', ''],
     crear: ['Crea tu cuenta', 'Solo para estudiantes de la academia'],
     recuperar: ['Recupera tu acceso', S.pregunta ? 'Responde tu pregunta de respaldo' : 'Primero, tu nombre y tu código'],
   };
   let cuerpo = '';
   if (v === 'entrar') {
     cuerpo = `<form data-form="entrar">
-      ${entrada({ id: 'e-nombre', etiqueta: 'Nombre', ico: 'perfil', extra: 'required autocomplete="username" maxlength="30" placeholder="Tu nombre de usuario"' })}
-      ${entrada({ id: 'e-codigo', etiqueta: 'Código', ico: 'codigo', extra: ATR_CODIGO })}
-      ${entrada({ id: 'e-password', etiqueta: 'Contraseña', ico: 'candado', tipo: 'password', extra: 'required autocomplete="current-password" maxlength="72" placeholder="Tu contraseña"' })}
+      ${entrada({ id: 'e-nombre', etiqueta: 'Nombre', ico: 'perfil', extra: 'required autocomplete="username" maxlength="30" placeholder="Nombre de usuario"' })}
+      ${entrada({ id: 'e-codigo', etiqueta: 'Código', ico: 'codigo', extra: ATR_CODIGO.replace('placeholder="6 dígitos"', 'placeholder="Código de 6 dígitos"') })}
+      ${entrada({ id: 'e-password', etiqueta: 'Contraseña', ico: 'candado', tipo: 'password', extra: 'required autocomplete="current-password" maxlength="72" placeholder="Contraseña"' })}
       <div class="entre"><label class="marca"><input type="checkbox" name="recordar" checked> Recordarme</label>
       <button type="button" class="enlace" data-act="auth" data-v="recuperar">¿Olvidaste tu contraseña?</button></div>
-      <button class="boton ancho">Ingresar</button></form>
+      <button class="boton ancho">${icono('candado')}Ingresar</button></form>
       <p class="pie">¿Aún no tienes cuenta? <button class="enlace" data-act="auth" data-v="crear">Regístrate</button></p>`;
   } else if (v === 'crear') {
     cuerpo = `<form data-form="crear">
@@ -65,11 +66,11 @@ function pintarAcceso() {
   }
   const t = titulos[v];
   raiz.innerHTML = `<main class="acceso ${v !== 'entrar' ? 'largo' : ''}">
-    <div class="orbe" aria-hidden="true"></div>
     ${botonTema('redondo flotante')}
-    <div class="tarjeta-acceso">
-      <header class="marca-acceso">${logo('grande')}</header>
-      <section class="vidrio">${t ? `<h1>${t[0]}</h1><p class="sub">${t[1]}</p>` : ''}
+    <img class="banner-acceso" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy: estudiantes trabajando con sus laptops">
+    <div class="columna-acceso">
+      ${marcaAcceso('Tus clases, prácticas y notas')}
+      <section class="vidrio">${t ? `<h1>${t[0]}</h1>${t[1] ? `<p class="sub">${t[1]}</p>` : ''}` : ''}
       ${API ? '' : '<p class="alerta">Falta conectar el servidor: pega la dirección de tu Worker en <b>config.js</b>.</p>'}
       ${cuerpo}</section>
     </div></main>`;
@@ -170,6 +171,28 @@ const botonInstalar = () => {
     ${S.instalar ? `<button class="boton chico" data-act="instalar">${icono('bajar')}Instalar</button>` : ''}</div>`;
 };
 
+/* ------------------------- frases de estudio ------------------------ */
+
+const fraseActual = () => FRASES[S.frase % FRASES.length];
+const tarjetaFrase = () => `<div class="frase"><p id="frase">${esc(fraseActual())}</p>
+  <button type="button" data-act="frase" aria-label="Ver otra frase">${icono('ir')}</button></div>`;
+let relojFrase;
+function otraFrase() {
+  S.frase++;
+  const p = $('#frase');
+  if (!p) return;
+  p.textContent = fraseActual();
+  p.classList.remove('entra'); void p.offsetWidth; p.classList.add('entra');
+}
+/* Cambia sola cada 10 segundos, salvo que el equipo pida menos movimiento. */
+function rotarFrases() {
+  clearInterval(relojFrase);
+  relojFrase = setInterval(() => {
+    if (!document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches && $('#frase')) otraFrase();
+  }, 10000);
+}
+rotarFrases();
+
 /* ------------------------------ vistas ------------------------------ */
 
 const VISTAS = {
@@ -179,8 +202,10 @@ const VISTAS = {
     const faltan = [[pend.length, 'práctica', 'prácticas'], [tp.length, 'tarea', 'tareas']]
       .filter(([n]) => n).map(([n, uno, varios]) => `${n} ${n === 1 ? uno : varios}`).join(' y ');
     return `<header class="heroe">
-        <div class="entre"><div><p>Hola,</p><h1>${esc(d.yo.nombre)}</h1></div><a href="#perfil" aria-label="Mi perfil">${avatar('medio')}</a></div>
+        <img class="banner" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy">
+        <div class="saludo entre"><div><p>Hola,</p><h1>${esc(d.yo.nombre)}</h1></div><a href="#perfil" aria-label="Mi perfil">${avatar('medio')}</a></div>
         <p class="resumen-heroe">${faltan ? `Tienes ${faltan} por hacer.` : 'Estás al día. Buen trabajo.'}</p>
+        ${tarjetaFrase()}
         ${buscador('Buscar clase, tarea o práctica')}
       </header>
       <nav class="atajos" aria-label="Accesos rápidos">${atajos.map(([r, t, n]) => `<a href="#${r}"><span>${icono(r)}${n ? `<b>${n}</b>` : ''}</span>${t}</a>`).join('')}</nav>
@@ -376,6 +401,7 @@ function navegar() {
   S.ruta = location.hash.slice(1) || 'inicio';
   if (antes.split('/')[0] !== S.ruta.split('/')[0]) S.busqueda = '';
   if (!S.ruta.startsWith('practica/')) S.prueba = null;
+  if (S.ruta === 'inicio' && antes && antes !== 'inicio') S.frase++;
   if (!S.token) return;
   pintar();
   window.scrollTo(0, 0);
@@ -438,6 +464,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act;
   if (a === 'tema') cambiarTema();
   else if (a === 'ver') verPassword(b);
+  else if (a === 'frase') { otraFrase(); rotarFrases(); }
   else if (a === 'auth') irAcceso(b.dataset.v);
   else if (a === 'salir') ocupado(b, async () => { await api('salir', {}, S.token).catch(() => {}); cerrarSesion(); });
   else if (a === 'reintentar') ocupado(b, () => cargar());

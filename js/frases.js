@@ -1,0 +1,28 @@
+/* Frases que se muestran en el inicio del estudiante.
+   Puedes cambiarlas o agregar más: una por línea, entre comillas y con coma al final. */
+const FRASES = [
+  'Estudia hoy lo que quieres dominar el día del examen.',
+  'Una hora de estudio diario vale más que una noche entera de apuro.',
+  'Equivocarte en una práctica es aprender antes del examen.',
+  'Tu ingreso se construye clase a clase.',
+  'No necesitas saberlo todo hoy, solo avanzar un poco más que ayer.',
+  'La constancia llega donde las ganas de un solo día no alcanzan.',
+  'Repasar hoy te ahorra volver a empezar mañana.',
+  'Pregunta sin miedo: cada duda resuelta es un punto ganado.',
+  'Empieza por ese curso que te cuesta. Ahí está tu mayor avance.',
+  'Deja el celular un rato; tu meta merece toda tu atención.',
+  'Explica el tema con tus palabras y sabrás si lo entendiste.',
+  'Cada ejercicio resuelto te acerca a tu vacante.',
+  'La disciplina te sienta a estudiar cuando la motivación no llega.',
+  'Descansar bien también es parte de estudiar bien.',
+  'Revisa tus errores: son tu mejor guía para el siguiente intento.',
+  'Hazlo por la persona que quieres ser al terminar este ciclo.',
+  'Un tema a la vez. Así se vence cualquier temario.',
+  'Practicar con tiempo te da calma el día de la prueba.',
+  'Tu esfuerzo de hoy no se nota de inmediato, pero se acumula.',
+  'Compite primero contigo: mejora tu última nota.',
+  'Anota lo importante: lo que escribes se recuerda mejor.',
+  'Si hoy cuesta, estudia veinte minutos. Empezar es lo difícil.',
+  'Quien repasa seguido llega al examen con confianza.',
+  'Cree en tu avance y respáldalo con horas de estudio.',
+];

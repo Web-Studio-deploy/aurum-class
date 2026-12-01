@@ -75,10 +75,14 @@ function cambiarTema() {
   document.documentElement.dataset.tema = t;
   guardado.poner('ac_tema', t);
   const m = $('meta[name="theme-color"]');
-  if (m) m.content = t === 'claro' ? '#eef0f3' : '#0b0b0c';
+  if (m) m.content = t === 'claro' ? '#f0f0f0' : '#000000';
 }
 const botonTema = (clase = 'redondo') =>
   `<button type="button" class="${clase} b-tema" data-act="tema" aria-label="Cambiar entre tema claro y oscuro">${icono('sol')}${icono('luna')}</button>`;
+
+/* Logo, nombre y lema sobre la tarjeta de ingreso. */
+const marcaAcceso = lema => `<header class="marca-acceso"><span class="insignia"><span class="logo" aria-hidden="true"></span></span>
+  <p class="nombre-app">Aurum<span>Class</span></p><p class="lema">${lema}</p></header>`;
 
 /* Campo de formulario con etiqueta, icono y botón para ver la contraseña. */
 function entrada({ id, etiqueta, ico, tipo = 'text', extra = '', ayuda = '' }) {
