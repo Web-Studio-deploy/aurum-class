@@ -1,8 +1,8 @@
 // Permite instalar la app y abrirla aunque la conexión falle.
-const VERSION = 'aurum-v1';
+const VERSION = 'aurum-v3';
 const BASE = [
   './', 'index.html', 'config.js', 'manifest.webmanifest', 'css/estilos.css',
-  'js/tema.js', 'js/comun.js', 'js/app.js', 'assets/logo.png', 'assets/icon-192.png', 'assets/favicon.png',
+  'js/tema.js', 'js/comun.js', 'js/frases.js', 'js/app.js', 'assets/logo.png', 'assets/banner.jpg', 'assets/icon-192.png', 'assets/favicon.png',
 ];
 
 self.addEventListener('install', e => {
