@@ -67,7 +67,6 @@ function pintarAcceso() {
   const t = titulos[v];
   raiz.innerHTML = `<main class="acceso ${v !== 'entrar' ? 'largo' : ''}">
     ${botonTema('redondo flotante')}
-    <img class="banner-acceso" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy: estudiantes trabajando con sus laptops">
     <div class="columna-acceso">
       ${marcaAcceso('Tus clases, prácticas y notas')}
       <section class="vidrio">${t ? `<h1>${t[0]}</h1>${t[1] ? `<p class="sub">${t[1]}</p>` : ''}` : ''}
@@ -197,24 +196,23 @@ rotarFrases();
 
 const VISTAS = {
   inicio() {
-    const d = S.datos, pend = pendientes(), tp = tareasPend(), prom = promedio(conNota());
+    const d = S.datos, pend = pendientes(), tp = tareasPend();
     const atajos = [['clases', 'Clases', ''], ['tareas', 'Tareas', tp.length], ['practicas', 'Prácticas', pend.length], ['notas', 'Notas', '']];
     const faltan = [[pend.length, 'práctica', 'prácticas'], [tp.length, 'tarea', 'tareas']]
       .filter(([n]) => n).map(([n, uno, varios]) => `${n} ${n === 1 ? uno : varios}`).join(' y ');
+    const grupo = (titulo, destino, clase, lista, tarjeta) => lista.length ? seccion(titulo, destino, `<div class="${clase}">${lista.map(tarjeta).join('')}</div>`) : '';
     return `<header class="heroe">
         <img class="banner" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy">
         <div class="saludo entre"><div><p>Hola,</p><h1>${esc(d.yo.nombre)}</h1></div><a href="#perfil" aria-label="Mi perfil">${avatar('medio')}</a></div>
         <p class="resumen-heroe">${faltan ? `Tienes ${faltan} por hacer.` : 'Estás al día. Buen trabajo.'}</p>
         ${tarjetaFrase()}
         ${buscador('Buscar clase, tarea o práctica')}
-      </header>
-      <nav class="atajos" aria-label="Accesos rápidos">${atajos.map(([r, t, n]) => `<a href="#${r}"><span>${icono(r)}${n ? `<b>${n}</b>` : ''}</span>${t}</a>`).join('')}</nav>
-      ${botonInstalar()}
-      <p class="vacio oculto" id="sin-resultados">No hay resultados. Prueba con otra palabra.</p>
-      ${seccion('Prácticas por rendir', 'practicas', pend.length ? `<div class="rejilla">${(S.busqueda ? d.practicas : pend.slice(0, 4)).map(tarjetaPractica).join('')}</div>` : (S.busqueda ? `<div class="rejilla">${d.practicas.map(tarjetaPractica).join('')}</div>` : vacio('No tienes prácticas pendientes.')))}
-      ${seccion('Últimas clases', 'clases', d.resumenes.length ? `<div class="rejilla">${(S.busqueda ? d.resumenes : d.resumenes.slice(0, 4)).map(tarjetaClase).join('')}</div>` : vacio('Aquí aparecerán los resúmenes de las clases.'))}
-      ${seccion('Tareas', 'tareas', tp.length || S.busqueda ? `<div class="lista">${(S.busqueda ? d.tareas : tp.slice(0, 3)).map(tarjetaTarea).join('')}</div>` : vacio('No tienes tareas pendientes.'))}
-      ${prom !== null ? `<a class="ficha promedio-mini" href="#notas"><div class="cuerpo"><h3>Tu promedio</h3><p class="texto">En ${conNota().length} ${conNota().length === 1 ? 'práctica calificada' : 'prácticas calificadas'}</p></div><strong>${num(prom)}</strong></a>` : ''}`;
+      </header>` + (S.busqueda
+      ? `<p class="vacio oculto" id="sin-resultados">No hay resultados. Prueba con otra palabra.</p>
+        ${grupo('Prácticas', 'practicas', 'rejilla', d.practicas, tarjetaPractica)}
+        ${grupo('Clases', 'clases', 'rejilla', d.resumenes, tarjetaClase)}
+        ${grupo('Tareas', 'tareas', 'lista', d.tareas, tarjetaTarea)}`
+      : `<nav class="atajos" aria-label="Accesos rápidos">${atajos.map(([r, t, n]) => `<a href="#${r}"><span>${icono(r)}${n ? `<b>${n}</b>` : ''}</span>${t}</a>`).join('')}</nav>`);
   },
 
   clases() {
@@ -377,6 +375,8 @@ function filtrar() {
   let visibles = 0;
   fichas.forEach(f => { const ok = !q || f.dataset.buscar.includes(q); f.hidden = !ok; if (ok) visibles++; });
   $('#sin-resultados')?.classList.toggle('oculto', !q || visibles > 0);
+  // En el inicio también se oculta el título de los grupos sin coincidencias.
+  $$('.vista-inicio .bloque').forEach(b => { b.hidden = !$$('[data-buscar]', b).some(f => !f.hidden); });
 }
 
 async function cargar(silencioso) {

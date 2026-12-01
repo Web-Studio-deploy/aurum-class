@@ -20,7 +20,6 @@ const boton = (act, texto, clase = 'borde', extra = '') => `<button type="button
 
 function pintarAcceso() {
   raiz.innerHTML = `<main class="acceso">${botonTema('redondo flotante')}
-    <img class="banner-acceso" src="assets/banner.jpg" width="1600" height="1036" alt="Aurum Pre Academy: estudiantes trabajando con sus laptops">
     <div class="columna-acceso">${marcaAcceso('Panel de profesores')}
     <section class="vidrio"><h1>Ingresa al panel</h1>
     ${API ? '' : '<p class="alerta">Falta conectar el servidor: pega la dirección de tu Worker en <b>config.js</b>.</p>'}
